@@ -1,17 +1,35 @@
 <?php
 
-namespace App\Http\Controllers; // 
+namespace App\Http\Controllers;
 
-use App\Models\Usuario; // [cite: 72]
-use Illuminate\Http\Request; // [cite: 73]
+use App\Models\Usuario;
+use Illuminate\Http\Request;
 
-class UsuarioController extends Controller // [cite: 74]
+class UsuarioController extends Controller
 {
-    public function index() // [cite: 76]
+    // LISTADO DE USUARIOS
+    public function index()
     {
-        $usuarios = Usuario::all(); // [cite: 78]
-        return view('usuarios.index', compact('usuarios')); // [cite: 79]
+        $usuarios = Usuario::all();
+        return view('usuarios.index', compact('usuarios'));
     }
-    
-    // ... el resto de tus funciones (store, edit, etc.) [cite: 81-118]
+
+    // MOSTRAR FORMULARIO
+    public function create()
+    {
+        return view('usuarios.create');
+    }
+
+    // GUARDAR EN BD
+    public function store(Request $request)
+    {
+        $request->validate([
+            'nombre' => 'required',
+            'email' => 'required|email|unique:usuarios',
+        ]);
+
+        Usuario::create($request->all());
+
+        return redirect()->route('usuarios.index');
+    }
 }
