@@ -17,6 +17,10 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
+            
+            // Columna adicional para que el AdminUserSeeder funcione correctamente
+            $table->string('rol')->default('user'); 
+            
             $table->rememberToken();
             $table->timestamps();
         });

@@ -1,29 +1,42 @@
-@extends('layouts.app')
-@section('content')
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-green-800 leading-tight">
+            {{ __('Registrar Nuevo Usuario - UPTex') }}
+        </h2>
+    </x-slot>
 
-<div class="card shadow-sm">
-    <div class="card-header bg-primary text-white">
-        <h1 class="h4 mb-0">Nuevo Usuario</h1>
-    </div>
-    <div class="card-body">
-        <form action="{{ route('usuarios.store') }}" method="POST">
-            @csrf
-            <div class="mb-3">
-                <label class="form-label">Nombre</label>
-                <input type="text" name="nombre" class="form-control" placeholder="Ej. David Velez" required>
-            </div>
-            <div class="mb-3">
-                <label class="form-label">Email</label>
-                <input type="email" name="email" class="form-control" placeholder="ejemplo@correo.com" required>
-            </div>
-            <div class="d-flex gap-2">
-                <button type="submit" class="btn btn-primary">
-                    <i class="fas fa-save"></i> Guardar
-                </button>
-                <a href="{{ route('usuarios.index') }}" class="btn btn-secondary">Cancelar</a>
-            </div>
-        </form>
-    </div>
-</div>
+    <div class="py-12">
+        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg border-l-4 border-green-600">
+                <div class="p-6 text-gray-900">
+                    
+                    <h3 class="text-lg font-bold mb-4 text-gray-800">Formulario de Registro</h3>
 
-@endsection
+                    <form action="{{ route('usuarios.store') }}" method="POST">
+                        @csrf
+                        
+                        <div class="mb-4">
+                            <x-input-label for="nombre" value="Nombre Completo" />
+                            <x-text-input id="nombre" name="nombre" type="text" class="block mt-1 w-full" required autofocus />
+                        </div>
+
+                        <div class="mb-4">
+                            <x-input-label for="email" value="Correo Electrónico" />
+                            <x-text-input id="email" name="email" type="email" class="block mt-1 w-full" required />
+                        </div>
+
+                        <div class="flex items-center justify-end mt-4">
+                            <a href="{{ route('usuarios.index') }}" class="text-sm text-gray-600 hover:text-gray-900 mr-4">
+                                Cancelar
+                            </a>
+                            <x-primary-button class="bg-green-700 hover:bg-green-800">
+                                Guardar Usuario
+                            </x-primary-button>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</x-app-layout>
